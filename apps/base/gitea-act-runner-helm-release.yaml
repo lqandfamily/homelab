@@ -1,0 +1,65 @@
+apiVersion: source.toolkit.fluxcd.io/v1beta2
+kind: HelmRepository
+metadata:
+  name: gitea-charts
+  namespace: flux-system
+spec:
+  interval: 60m
+  url: https://dl.gitea.com/charts/
+---
+apiVersion: v1
+kind: Secret
+metadata:
+  name: gitea-runner-token
+  namespace: gitea
+type: Opaque
+stringData:
+  token: "9VybYUhiOe6gd3zvVY3VQdHcG0V2L7IMpoT5c7C6"
+---
+apiVersion: helm.toolkit.fluxcd.io/v2beta2
+kind: HelmRelease
+metadata:
+  name: gitea-act-runner
+  namespace: gitea
+spec:
+  interval: 10m
+  chart:
+    spec:
+      chart: actions
+      version: 0.0.2
+      sourceRef:
+        kind: HelmRepository
+        name: gitea-charts
+        namespace: flux-system
+  values:
+    enabled: true
+    giteaRootURL: "http://gitea-http:3000"
+    existingSecret: gitea-runner-token
+    existingSecretKey: token
+    
+    statefulset:
+      replicas: 1
+      timezone: "Etc/UTC"
+      
+      resources:
+        requests:
+          cpu: 100m
+          memory: 128Mi
+        limits:
+          cpu: 1000m
+          memory: 1Gi
+      
+      actRunner:
+        registry: docker.gitea.com
+        repository: act_runner
+        tag: 0.2.13
+        pullPolicy: IfNotPresent
+      
+      dind:
+        repository: docker
+        tag: 28.3.3-dind
+        pullPolicy: IfNotPresent
+      
+      persistence:
+        enabled: true
+        size: 2Gi

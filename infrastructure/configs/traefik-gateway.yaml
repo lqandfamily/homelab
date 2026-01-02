@@ -1,0 +1,31 @@
+apiVersion: gateway.networking.k8s.io/v1beta1
+kind: Gateway
+metadata:
+  name: traefik-gateway
+  namespace: traefik
+  annotations:
+    traefik.ingress.kubernetes.io/cert-resolver: letsencrypt
+    traefik.ingress.kubernetes.io/dns-challenge: "true"
+    traefik.ingress.kubernetes.io/dns-challenge.provider: alidns
+spec:
+  gatewayClassName: traefik
+  listeners:
+  - name: web
+    port: 80
+    protocol: HTTP
+    allowedRoutes:
+      namespaces:
+        from: All
+  - name: websecure
+    port: 443
+    protocol: HTTPS
+    allowedRoutes:
+      namespaces:
+        from: All
+    tls:
+      mode: Terminate
+      certificateRefs:
+      - name: lqandfamily.xyz-tls
+        kind: Secret
+        group: ""
+        namespace: default

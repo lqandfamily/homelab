@@ -1,0 +1,4 @@
+apiVersion: v1alpha1
+kind: PCIDriverRebindConfig
+name: 0000:03:00.00
+targetDriver: vfio-pci

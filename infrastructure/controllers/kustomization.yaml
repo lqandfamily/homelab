@@ -1,0 +1,24 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources:
+  - cert-manager-namespace.yaml
+  - cert-manager-repository.yaml
+  - cert-manager-alidns-webhook-repository.yaml
+  - amd-gpu-operator-namespace.yaml
+  - amd-gpu-operator-repository.yaml
+  - cdi-namespace.yaml
+  - cdi-repository.yaml
+  - coder-namespace.yaml
+  - coder-repository.yaml
+  - gitea-repository.yaml
+  - headlamp-repository.yaml
+  - kubevirt-namespace.yaml
+  - kubevirt-repository.yaml
+  - local-path-provisioner-namespace.yaml
+  - local-path-provisioner-repository.yaml
+  - metallb-namespace.yaml
+  - metallb-repository.yaml
+  - metrics-server-namespace.yaml
+  - metrics-server-repository.yaml
+  - traefik-namespace.yaml
+  - traefik-repository.yaml

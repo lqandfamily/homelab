@@ -1,0 +1,56 @@
+# Gitea Act Runner - Helm Values
+# Reference: https://gitea.com/gitea/helm-actions
+
+# Enable the act runner
+enabled: true
+
+# Gitea configuration
+giteaRootURL: "http://gitea.localhost"  # Replace with your Gitea instance URL
+
+# StatefulSet configuration
+statefulset:
+  replicas: 1
+  timezone: "Etc/UTC"
+  
+  resources:
+    requests:
+      cpu: 100m
+      memory: 128Mi
+    limits:
+      cpu: 500m
+      memory: 512Mi
+  
+  # Act runner image configuration
+  actRunner:
+    registry: docker.gitea.com
+    repository: act_runner
+    tag: 0.2.13
+    pullPolicy: IfNotPresent
+  
+  # Docker-in-Docker configuration
+  dind:
+    repository: docker
+    tag: 28.3.3-dind
+    pullPolicy: IfNotPresent
+  
+  # Persistence
+  persistence:
+    enabled: true
+    size: 1Gi
+
+# Runner token - you need to get this from Gitea admin panel
+# Go to Gitea Admin → Actions → Runners and create/get a token
+# or use existingSecret to reference a pre-created Kubernetes secret
+token: ""  # Replace with your runner token
+
+# Custom runner configuration
+# statefulset:
+#   actRunner:
+#     config: |
+#       log:
+#         level: info
+#       runner:
+#         capacity: 1
+#         timeout: 3h
+#         envs:
+#           DOCKER_HOST: unix:///var/run/docker.sock

@@ -1,0 +1,23 @@
+apiVersion: cert-manager.io/v1
+kind: ClusterIssuer
+metadata:
+  name: letsencrypt-alidns
+spec:
+  acme:
+    email: your-email@example.com  # 替换为你的邮箱
+    server: https://acme-v02.api.letsencrypt.org/directory
+    privateKeySecretRef:
+      name: letsencrypt-alidns
+    solvers:
+    - dns01:
+        webhook:
+          groupName: acme.yourdomain.com  # 需要与webhook配置中的groupName一致
+          solverName: alidns
+          config:
+            region: cn-hangzhou
+            accessKeyIdSecretRef:
+              name: alidns-secret
+              key: access-key-id
+            accessKeySecretSecretRef:
+              name: alidns-secret
+              key: access-key-secret

@@ -1,0 +1,25 @@
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: metrics-server
+  namespace: kube-system
+spec:
+  interval: 30m
+  chart:
+    spec:
+      chart: metrics-server
+      version: "3.12.2"  # 使用最新稳定版本
+      sourceRef:
+        kind: HelmRepository
+        name: metrics-server
+        namespace: kube-system
+  values:
+    # 参数配置 - 只保留你需要的两个参数
+    args:
+      - --metric-resolution=15s
+      - --kubelet-insecure-tls
+
+  install:
+    crds: Create
+  upgrade:
+    crds: CreateReplace

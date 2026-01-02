@@ -1,0 +1,16 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: cdi
+
+---
+apiVersion: source.toolkit.fluxcd.io/v1beta2
+kind: GitRepository
+metadata:
+  name: cdi
+  namespace: cdi
+spec:
+  interval: 10m
+  url: https://github.com/kubevirt/containerized-data-importer
+  ref:
+    tag: v1.58.0

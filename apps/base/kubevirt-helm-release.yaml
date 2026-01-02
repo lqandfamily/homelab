@@ -1,0 +1,36 @@
+apiVersion: kustomize.toolkit.fluxcd.io/v1
+kind: Kustomization
+metadata:
+  name: kubevirt-operator
+  namespace: kubevirt
+spec:
+  interval: 10m
+  retryInterval: 1m
+  timeout: 5m
+  sourceRef:
+    kind: GitRepository
+    name: kubevirt
+  # 使用官方推荐的安装脚本生成的manifests路径
+  path: ./manifests
+  prune: true
+
+---
+apiVersion: kubevirt.io/v1
+kind: KubeVirt
+metadata:
+  name: kubevirt
+  namespace: kubevirt
+  
+spec:
+  configuration:
+    developerConfiguration:
+      featureGates:
+        - LiveMigration
+        - NetworkBindingPlugins
+    smbios:
+      sku: "TalosCloud"
+      manufacturer: "Talos Virtualization"
+      product: "talosvm"
+  workloadUpdateStrategy:
+    workloadUpdateMethods:
+      - LiveMigrate

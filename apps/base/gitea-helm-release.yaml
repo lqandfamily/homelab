@@ -1,0 +1,83 @@
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: gitea
+  namespace: gitea
+spec:
+  interval: 30m
+  chart:
+    spec:
+      chart: gitea
+      version: "12.4.0"  # 修改为最新版本
+      sourceRef:
+        kind: HelmRepository
+        name: gitea
+        namespace: gitea
+  values:
+    # 禁用所有外部依赖 - 最小 DEV 安装
+    valkey-cluster:
+      enabled: false
+    valkey:
+      enabled: false
+    postgresql:
+      enabled: false
+    postgresql-ha:
+      enabled: false
+    memcached:
+      enabled: false
+    mysql:
+      enabled: false
+    redis:
+      enabled: false
+
+    # 服务配置 - 将 Web 流量设为 NodePort（Node 上暴露端口）
+    service:
+      http:
+        type: NodePort
+    # 持久化存储（开发最小配置通常禁用；保留注解以便需要时启用）
+    persistence:
+      enabled: true
+      storageClass: local-path  # 使用 local-path storage class
+      accessModes:
+        - ReadWriteOnce
+      size: 10Gi
+      mountPath: /data
+
+    # Gitea 配置 - 使用内存存储和 SQLite
+    gitea:
+      admin:
+        username: gitea_admin
+        password: "changeme123"  # 请修改为安全密码
+        email: admin@gitea.local
+
+      config:
+        database:
+          DB_TYPE: sqlite3
+        session:
+          PROVIDER: memory
+        cache:
+          ADAPTER: memory
+        queue:
+          TYPE: level
+        server:
+          PROTOCOL: http
+          DOMAIN: gitea.example.com  # 修改为你的域名
+          ROOT_URL: http://gitea.example.com/
+          SSH_DOMAIN: gitea.example.com
+          SSH_PORT: 22
+        mailer:
+          ENABLED: false
+
+    # 资源限制（最小安装）
+    resources:
+      limits:
+        cpu: 500m
+        memory: 512Mi
+      requests:
+        cpu: 250m
+        memory: 256Mi
+
+  install:
+    crds: Create
+  upgrade:
+    crds: CreateReplace

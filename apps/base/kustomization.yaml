@@ -1,0 +1,22 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources:
+  - amd-gpu-operator-helm-release.yaml
+  - cdi-helm-release.yaml
+  - cert-manager-helm-release.yaml
+  - cert-manager-alidns-webhook-helm-release.yaml
+  - coder-helm-release.yaml
+  - gitea-helm-release.yaml
+  - gitea-act-runner-helm-release.yaml
+  - headlamp-helm-release.yaml
+  - kubevirt-helm-release.yaml
+  - local-path-provisioner-helm-release.yaml
+  - metallb-helm-release.yaml
+  - metrics-server-helm-release.yaml
+  - traefik-helm-release.yaml
+  - coder-http-route.yaml
+  - gitea-http-route.yaml
+  - gitea-http-ruote.yaml
+  - headlamp-http-route.yaml
+  - gitea-act-runner-values.yaml
+  - postgres-deployment.yaml

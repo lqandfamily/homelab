@@ -1,0 +1,51 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+metadata:
+  name: homelab-kustomization
+resources:
+  # Traefik resources
+  - traefik-namespace.yaml
+  - traefik-repository.yaml
+  - traefik-helm-release.yaml
+  - traefik-gateway.yaml
+  
+  # KubeVirt resources
+  - kubevirt-namespace.yaml
+  - kubevirt-repository.yaml
+  - kubevirt-helm-release.yaml
+  
+  # CDI resources
+  - cdi-namespace.yaml
+  - cdi-repository.yaml
+  - cdi-helm-release.yaml
+  
+  # Local Path Provisioner resources
+  - local-path-provisioner-namespace.yaml
+  - local-path-provisioner-repository.yaml
+  - local-path-provisioner-helm-release.yaml
+  
+  # Gitea resources
+  - gitea-repository.yaml
+  - gitea-helm-release.yaml
+  - gitea-act-runner-helm-release.yaml
+  - gitea-act-runner-values.yaml
+  - gitea-http-route.yaml
+  
+  # Cert-manager resources
+  - cert-manager-namespace.yaml
+  - cert-manager-repository.yaml
+  - cert-manager-helm-release.yaml
+  - cert-manager-alidns-webhook-repository.yaml
+  - cert-manager-alidns-webhook-helm-release.yaml
+  
+  # AliDNS secret
+  - alidns-secret.yaml
+  
+  # AMD GPU Operator resources
+  - amd-gpu-operator-namespace.yaml
+  - amd-gpu-operator-repository.yaml
+  - amd-gpu-operator-helm-release.yaml
+  - amd-gpu-device-config.yaml
+  
+  # Test resources
+  - test-http-route.yaml

@@ -1,0 +1,24 @@
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  name: gitea
+  namespace: gitea
+  annotations:
+    traefik.ingress.kubernetes.io/cert-resolver: letsencrypt
+    traefik.ingress.kubernetes.io/dns-challenge: "true"
+    traefik.ingress.kubernetes.io/dns-challenge.provider: alidns
+spec:
+  parentRefs:
+    - name: traefik-gateway # Name of the Gateway that Traefik creates when you enable the Gateway API provider
+      namespace: traefik
+      sectionName: websecure  # Use the HTTPS listener (port 443)
+  hostnames:
+    - "gitea.lqandfamily.xyz"
+  rules:
+    - matches:
+        - path:
+            type: PathPrefix
+            value: /
+      backendRefs:
+        - name: gitea-http
+          port: 3000

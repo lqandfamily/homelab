@@ -1,0 +1,70 @@
+---
+apiVersion: kubevirt.io/v1
+kind: VirtualMachine
+metadata:
+  name: tinycore-vm
+spec:
+  running: true
+  template:
+    metadata:
+      labels:
+        kubevirt.io/vm: tinycore-vm
+      # ...existing code...
+
+    spec:
+      evictionStrategy: LiveMigrate
+      domain:
+        cpu:
+          cores: 1
+        resources:
+          requests:
+            memory: 512M
+        devices:
+          disks:
+            - name: tinycore-iso
+              disk:
+                cdrom: {}
+                bus: sata
+            - name: tinycore-vm-pvc
+              disk:
+                bus: virtio
+          interfaces:
+            - name: podnet
+              masquerade: {}
+      networks:
+        - name: podnet
+          pod: {}
+      volumes:
+        - name: tinycore-iso
+          persistentVolumeClaim:
+            claimName: tinycore-iso
+        - name: tinycore-vm-pvc
+          persistentVolumeClaim:
+            claimName: tinycore-vm-pvc
+
+  dataVolumeTemplates:
+  - metadata:
+      name: tinycore-iso
+    spec:
+      source:
+        http:
+          url: "http://www.tinycorelinux.net/16.x/x86/release/TinyCore-current.iso"
+      pvc:
+        accessModes:
+          - ReadWriteOnce
+        resources:
+          requests:
+            storage: 256Mi
+        storageClassName: "local-path"
+  - metadata:
+      name: tinycore-vm-pvc
+    spec:
+      source:
+        blank: {}
+      pvc:
+        accessModes:
+          - ReadWriteOnce
+        resources:
+          requests:
+            storage: 2Gi
+        storageClassName: "local-path"

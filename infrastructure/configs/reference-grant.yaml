@@ -1,0 +1,14 @@
+apiVersion: gateway.networking.k8s.io/v1beta1
+kind: ReferenceGrant
+metadata:
+  name: allow-traefik-cert-ref
+  namespace: default  # 证书所在的命名空间
+spec:
+  from:
+  - group: gateway.networking.k8s.io
+    kind: Gateway
+    namespace: traefik  # Traefik Gateway 所在的命名空间
+  to:
+  - group: ""
+    kind: Secret
+    name: lqandfamily.xyz-tls  # 具体的证书 Secret 名称
